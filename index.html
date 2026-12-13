@@ -4,7 +4,7 @@
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
   <title>퓨어화이트클린 | 빌라·상가·사무실·화장실 정기청소</title>
-  <meta name="description" content="서울(중랑·동대문·노원)·경기(의정부·남양주 별내·퇴계원) 빌라·상가·사무실·화장실 정기청소 전문 퓨어화이트클린. 대표 100% 직접 시공, 독일 키엘 친환경 세제 사용, 무료 방문 견적." />
+  <meta name="description" content="서울(중랑·동대문·노원)·경기(의정부·남양주 별내·퇴계원) 빌라·상가·사무실·화장실 정기청소 전문 퓨어화이트클린. 대표 100% 직접 청소, 독일 키엘 친환경 세제 사용, 무료 방문 견적." />
   <meta name="robots" content="index, follow" />
   <link rel="canonical" href="https://xn--oh5b25ah5s68bb8b.com/" />
   <link rel="icon" href="favicon.ico" sizes="any" />
@@ -13,7 +13,7 @@
   <meta property="og:type" content="website" />
   <meta property="og:site_name" content="퓨어화이트클린" />
   <meta property="og:title" content="퓨어화이트클린 | 빌라·상가·사무실·화장실 정기청소" />
-  <meta property="og:description" content="서울(중랑·동대문·노원)·경기(의정부·남양주 별내·퇴계원) 빌라·상가·사무실·화장실 정기청소 전문 퓨어화이트클린. 대표 100% 직접 시공, 독일 키엘 친환경 세제 사용, 무료 방문 견적." />
+  <meta property="og:description" content="서울(중랑·동대문·노원)·경기(의정부·남양주 별내·퇴계원) 빌라·상가·사무실·화장실 정기청소 전문 퓨어화이트클린. 대표 100% 직접 청소, 독일 키엘 친환경 세제 사용, 무료 방문 견적." />
   <meta property="og:url" content="https://xn--oh5b25ah5s68bb8b.com/" />
   <meta property="og:image" content="https://xn--oh5b25ah5s68bb8b.com/assets/paint-banner-2.jpg" />
   <meta property="og:image:width" content="1237" />
@@ -185,78 +185,157 @@
       max-width: 820px;
       margin: 0 auto;
     }
-    .sub-photo {
-      position: relative;
-      aspect-ratio: 4 / 3;
-      border-radius: 16px;
-      overflow: hidden;
+    /* Zone album */
+    .album-wrap {
+      background: #fff;
       border: 1px solid var(--border);
+      border-radius: 16px;
+      padding: 10px 10px 12px;
       box-shadow: 0 10px 24px rgba(15, 37, 55, 0.08);
-      background: #eef5fa;
+      display: grid;
+      gap: 8px;
+      align-content: start;
+      min-width: 0;
     }
-    .album-top-badge {
-      position: absolute;
-      top: 12px;
-      left: 12px;
-      background: rgba(11, 93, 140, 0.88);
-      color: #fff;
-      font-size: 11.5px;
-      font-weight: 800;
-      padding: 5px 10px;
+    .zone-chips {
+      display: flex;
+      gap: 6px;
+      overflow-x: auto;
+      scrollbar-width: none;
+      padding-bottom: 2px;
+    }
+    .zone-chips::-webkit-scrollbar { display: none; }
+    .zone-chip {
+      flex: 0 0 auto;
+      border: 1px solid var(--border);
+      background: #fff;
+      color: var(--sub);
       border-radius: 999px;
-      backdrop-filter: blur(4px);
+      padding: 7px 12px;
+      font-size: 12.5px;
+      font-weight: 800;
+      white-space: nowrap;
+      cursor: pointer;
+      font-family: inherit;
     }
-    .album-nav {
-      position: absolute;
-      top: 50%;
-      transform: translateY(-50%);
-      width: 34px;
-      height: 34px;
-      border-radius: 50%;
-      border: none;
-      background: rgba(15, 37, 55, 0.65);
+    .zone-chip.active {
+      background: linear-gradient(135deg, var(--paint-mid), var(--paint-deep));
       color: #fff;
-      font-size: 18px;
-      font-weight: 700;
+      border-color: transparent;
+      box-shadow: 0 4px 10px rgba(18, 130, 184, 0.22);
+    }
+    .zone-head {
+      font-size: 12px;
+      font-weight: 800;
+      color: var(--paint-deep);
+      padding: 0 2px;
+    }
+    .zone-head span { color: var(--sub); font-weight: 700; }
+    .photo-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 7px;
+    }
+    .photo-card {
+      position: relative;
+      border: 1px solid var(--border);
+      border-radius: 11px;
+      overflow: hidden;
+      background: #eef5fa;
+      padding: 0;
+      cursor: zoom-in;
+      aspect-ratio: 1 / 1;
+      font-family: inherit;
+    }
+    .photo-card img { width: 100%; height: 100%; object-fit: cover; }
+    .photo-cap {
+      position: absolute;
+      left: 0; right: 0; bottom: 0;
+      padding: 16px 7px 6px;
+      font-size: 11px;
+      font-weight: 800;
+      line-height: 1.25;
+      color: #fff;
+      text-align: left;
+      letter-spacing: -0.01em;
+      background: linear-gradient(180deg, rgba(15, 37, 55, 0) 0%, rgba(15, 37, 55, 0.82) 70%);
+    }
+    @media (min-width: 560px) {
+      .photo-grid { grid-template-columns: repeat(3, 1fr); }
+    }
+
+    /* Photo lightbox */
+    .lb {
+      position: fixed;
+      inset: 0;
+      z-index: 90;
+      background: rgba(8, 18, 26, 0.95);
+      display: none;
+      flex-direction: column;
+      justify-content: center;
+    }
+    .lb.open { display: flex; }
+    .lb-img-wrap {
+      flex: 1;
+      min-height: 0;
       display: grid;
       place-items: center;
-      cursor: pointer;
-      backdrop-filter: blur(4px);
+      padding: 54px 8px 6px;
     }
-    .album-nav.prev { left: 10px; }
-    .album-nav.next { right: 10px; }
-    .album-caption {
+    .lb-img {
+      max-width: 100%;
+      max-height: 100%;
+      width: auto;
+      height: auto;
+      object-fit: contain;
+      border-radius: 8px;
+    }
+    .lb-top {
       position: absolute;
-      left: 0;
-      right: 0;
-      bottom: 0;
-      padding: 24px 14px 12px;
-      background: linear-gradient(180deg, rgba(15, 37, 55, 0) 0%, rgba(15, 37, 55, 0.86) 65%);
-      color: #fff;
-      font-size: 13px;
-      font-weight: 700;
+      top: calc(8px + env(safe-area-inset-top));
+      left: 0; right: 0;
       display: flex;
       align-items: center;
       justify-content: space-between;
-      gap: 10px;
+      padding: 0 14px;
+      color: #fff;
+      font-size: 12.5px;
+      font-weight: 800;
     }
-    .album-dots {
-      display: flex;
-      gap: 5px;
-      flex-shrink: 0;
-    }
-    .album-dot {
-      width: 6px;
-      height: 6px;
+    .lb-close {
+      background: rgba(255, 255, 255, 0.16);
+      border: none;
+      color: #fff;
+      width: 34px; height: 34px;
       border-radius: 50%;
-      background: rgba(255, 255, 255, 0.45);
+      font-size: 18px;
+      line-height: 1;
       cursor: pointer;
     }
-    .album-dot.active {
-      width: 14px;
-      border-radius: 999px;
-      background: #fff;
+    .lb-nav {
+      position: absolute;
+      top: 50%;
+      transform: translateY(-50%);
+      width: 40px; height: 40px;
+      border-radius: 50%;
+      border: none;
+      background: rgba(255, 255, 255, 0.18);
+      color: #fff;
+      font-size: 22px;
+      line-height: 1;
+      cursor: pointer;
     }
+    .lb-nav.prev { left: 10px; }
+    .lb-nav.next { right: 10px; }
+    .lb-cap {
+      padding: 10px 16px calc(18px + env(safe-area-inset-bottom));
+      color: #fff;
+      font-size: 13px;
+      font-weight: 700;
+      text-align: center;
+      line-height: 1.4;
+    }
+    body.lb-open { overflow: hidden; }
 
     .sub-card {
       background: linear-gradient(180deg, #ffffff 0%, var(--bg-soft) 100%);
@@ -678,7 +757,7 @@
             <div class="brand-slogan">새집처럼, 퓨어하게</div>
           </div>
         </div>
-        <button type="button" class="top-badge" onclick="openTab('quote', 4)">✓ 대표 직접시공 · 무료견적</button>
+        <button type="button" class="top-badge" onclick="openTab('quote', 4)">✓ 대표 직접 청소 · 무료견적</button>
       </div>
       <nav class="top-tabs">
         <button class="tab-btn active" onclick="openTab('villa', 0)">빌라</button>
@@ -704,15 +783,10 @@
     <!-- 1. 빌라 -->
     <section id="view-villa" class="view active">
       <div class="sub-grid">
-        <div class="sub-photo" id="album-villa">
-          <img id="img-villa" src="assets/stairs.jpg" alt="빌라 계단 청소 완료" />
-          <span class="album-top-badge" id="badge-villa">청소 완료 · 1/4</span>
-          <button type="button" class="album-nav prev" onclick="stepAlbum('villa', -1)">‹</button>
-          <button type="button" class="album-nav next" onclick="stepAlbum('villa', 1)">›</button>
-          <div class="album-caption">
-            <span id="cap-villa">계단 디딤판·모서리 브러싱 및 물걸레 마감</span>
-            <div class="album-dots" id="dots-villa"></div>
-          </div>
+        <div class="album-wrap" id="album-villa">
+          <div class="zone-chips" id="chips-villa"></div>
+          <div class="zone-head" id="zonehead-villa"></div>
+          <div class="photo-grid" id="grid-villa"></div>
         </div>
         <div class="sub-card">
           <span class="sub-eyebrow">빌라 계단청소</span>
@@ -744,15 +818,10 @@
     <!-- 2. 상가 -->
     <section id="view-store" class="view">
       <div class="sub-grid">
-        <div class="sub-photo" id="album-store">
-          <img id="img-store" src="assets/store-1.jpg" alt="상가 계단 청소 완료" />
-          <span class="album-top-badge" id="badge-store">청소 완료 · 1/3</span>
-          <button type="button" class="album-nav prev" onclick="stepAlbum('store', -1)">‹</button>
-          <button type="button" class="album-nav next" onclick="stepAlbum('store', 1)">›</button>
-          <div class="album-caption">
-            <span id="cap-store">상가 계단·난간 손잡이 정밀 마감</span>
-            <div class="album-dots" id="dots-store"></div>
-          </div>
+        <div class="album-wrap" id="album-store">
+          <div class="zone-chips" id="chips-store"></div>
+          <div class="zone-head" id="zonehead-store"></div>
+          <div class="photo-grid" id="grid-store"></div>
         </div>
         <div class="sub-card">
           <span class="sub-eyebrow">상가 계단·공용부</span>
@@ -785,15 +854,10 @@
     <!-- 3. 사무실 -->
     <section id="view-office" class="view">
       <div class="sub-grid">
-        <div class="sub-photo" id="album-office">
-          <img id="img-office" src="assets/office-1.jpg" alt="사무실 청소 완료" />
-          <span class="album-top-badge" id="badge-office">청소 완료 · 1/3</span>
-          <button type="button" class="album-nav prev" onclick="stepAlbum('office', -1)">‹</button>
-          <button type="button" class="album-nav next" onclick="stepAlbum('office', 1)">›</button>
-          <div class="album-caption">
-            <span id="cap-office">사무실 공용 바닥 진공·물걸레 마감</span>
-            <div class="album-dots" id="dots-office"></div>
-          </div>
+        <div class="album-wrap" id="album-office">
+          <div class="zone-chips" id="chips-office"></div>
+          <div class="zone-head" id="zonehead-office"></div>
+          <div class="photo-grid" id="grid-office"></div>
         </div>
         <div class="sub-card">
           <span class="sub-eyebrow">사무실 정기청소</span>
@@ -822,15 +886,10 @@
     <!-- 4. 화장실 -->
     <section id="view-restroom" class="view">
       <div class="sub-grid">
-        <div class="sub-photo" id="album-restroom">
-          <img id="img-restroom" src="assets/restroom.jpg" alt="화장실 청소 완료" />
-          <span class="album-top-badge" id="badge-restroom">청소 완료 · 1/3</span>
-          <button type="button" class="album-nav prev" onclick="stepAlbum('restroom', -1)">‹</button>
-          <button type="button" class="album-nav next" onclick="stepAlbum('restroom', 1)">›</button>
-          <div class="album-caption">
-            <span id="cap-restroom">세면대·거울 물때 제거 및 광택 마감</span>
-            <div class="album-dots" id="dots-restroom"></div>
-          </div>
+        <div class="album-wrap" id="album-restroom">
+          <div class="zone-chips" id="chips-restroom"></div>
+          <div class="zone-head" id="zonehead-restroom"></div>
+          <div class="photo-grid" id="grid-restroom"></div>
         </div>
         <div class="sub-card">
           <span class="sub-eyebrow">화장실 정기청소</span>
@@ -866,7 +925,7 @@
         <div id="stepArea"></div>
 
         <div class="mini-trust">
-          <span>✓ 대표 100% 직접 시공</span>
+          <span>✓ 대표 100% 직접 청소</span>
           <span>✓ 독일 키엘 친환경 세제</span>
           <span>✓ 건물당 새 걸레 1장</span>
           <span>✓ 특이사항 발견 시 바로 알림</span>
@@ -939,6 +998,19 @@
         <button type="button" class="btn-sms" onclick="showSmsCard()">📄 견적서 생성</button>
       </div>
     </div>
+  </div>
+
+  <div class="lb" id="lb" role="dialog" aria-modal="true" aria-label="현장 사진 크게 보기">
+    <div class="lb-top">
+      <span id="lbCnt">1 / 1</span>
+      <button type="button" class="lb-close" onclick="closeLightbox()" aria-label="닫기">×</button>
+    </div>
+    <div class="lb-img-wrap">
+      <img class="lb-img" id="lbImg" src="" alt="" />
+    </div>
+    <button type="button" class="lb-nav prev" onclick="lbStep(-1)" aria-label="이전 사진">‹</button>
+    <button type="button" class="lb-nav next" onclick="lbStep(1)" aria-label="다음 사진">›</button>
+    <div class="lb-cap" id="lbCap"></div>
   </div>
 
   <script>
@@ -1200,64 +1272,167 @@
       openTab('quote', 4);
     }
 
-    const albums = {
+    const SERVICES = {
       villa: {
-        idx: 0,
-        items: [
-          { src: 'assets/stairs.jpg', cap: '계단 디딤판·모서리 브러싱 및 물걸레 마감' },
-          { src: 'assets/villa-after.jpg', cap: '창틀 레일 흙먼지 제거 및 닦기 완료' },
-          { src: 'assets/villa-3.jpg', cap: '공동현관 스텐·유리문 광택 마감' },
-          { src: 'assets/villa-4.jpg', cap: '건물 외부·주차장 바닥 정리 완료' }
+        zones: [
+          { name: '현관·외부', photos: [
+            { src: 'assets/villa-01.jpg', cap: '공동현관 도어락·손잡이 닦기' },
+            { src: 'assets/villa-02.jpg', cap: '우편함 먼지 제거' },
+            { src: 'assets/villa-03.jpg', cap: '유리문·스텐 손잡이 물자국 제거' },
+            { src: 'assets/villa-04.jpg', cap: '건물 외부 통로 바닥 청소' },
+            { src: 'assets/villa-05.jpg', cap: '스텐 도어 스티커 자국 제거' }
+          ] },
+          { name: '계단·복도', photos: [
+            { src: 'assets/villa-06.jpg', cap: '계단·복도 바닥 물걸레' },
+            { src: 'assets/villa-07.jpg', cap: '계단 모서리 구석 브러싱' },
+            { src: 'assets/villa-08.jpg', cap: '복도 구석 먼지 정리' }
+          ] },
+          { name: '난간·창틀', photos: [
+            { src: 'assets/villa-09.jpg', cap: '난간 손잡이 닦기' },
+            { src: 'assets/villa-10.jpg', cap: '창유리 물때 제거' },
+            { src: 'assets/villa-11.jpg', cap: '창틀 레일 먼지 제거' }
+          ] },
+          { name: '시설물 디테일', photos: [
+            { src: 'assets/villa-12.jpg', cap: '소화기 주변 먼지 제거' },
+            { src: 'assets/villa-13.jpg', cap: '계량기함 패널 닦기' },
+            { src: 'assets/villa-14.jpg', cap: '스위치·콘센트 주변 닦기' },
+            { src: 'assets/villa-15.jpg', cap: '계량기함 커버 광택' },
+            { src: 'assets/villa-16.jpg', cap: '도어락 키패드 닦기' },
+            { src: 'assets/villa-17.jpg', cap: '도어 손잡이·카드락 닦기' }
+          ] },
+          { name: '거미줄 케어', photos: [
+            { src: 'assets/villa-18.jpg', cap: '창틀 상부 거미줄 제거' },
+            { src: 'assets/villa-19.jpg', cap: '창 모서리 거미줄 제거' }
+          ] }
         ]
       },
       store: {
-        idx: 0,
-        items: [
-          { src: 'assets/store-1.jpg', cap: '상가 계단·난간 손잡이 정밀 마감' },
-          { src: 'assets/store-2.jpg', cap: '엘리베이터 내부·버튼 지문 제거 완료' },
-          { src: 'assets/store-3.jpg', cap: '출입구·우편함 주변 먼지 제거 완료' }
+        zones: [
+          { name: '외부·주차', photos: [
+            { src: 'assets/store-01.jpg', cap: '건물 앞 주차장 바닥 청소' },
+            { src: 'assets/store-02.jpg', cap: '우편함 먼지 제거·손잡이 닦기' }
+          ] },
+          { name: '계단·구석·매트', photos: [
+            { src: 'assets/store-03.jpg', cap: '상가 계단 디딤판·벽면 청소' },
+            { src: 'assets/store-04.jpg', cap: '계단참 매트 정리·바닥 청소' },
+            { src: 'assets/store-05.jpg', cap: '계단 난간 손잡이 닦기' },
+            { src: 'assets/store-06.jpg', cap: '계단 창틀·난간 먼지 제거' }
+          ] },
+          { name: '시설물 디테일', photos: [
+            { src: 'assets/store-07.jpg', cap: '복도 스위치 주변 닦기' },
+            { src: 'assets/store-08.jpg', cap: '도어락·손잡이 닦기' },
+            { src: 'assets/store-09.jpg', cap: '비상경보기 먼지 제거' }
+          ] }
         ]
       },
       office: {
-        idx: 0,
-        items: [
-          { src: 'assets/office-1.jpg', cap: '사무실 공용 바닥 진공·물걸레 마감' },
-          { src: 'assets/window.jpg', cap: '사무실 창틀·출입문 유리 먼지 제거' },
-          { src: 'assets/office-3.jpg', cap: '공용 쓰레기통·탕비실 정리 완료' }
+        zones: [
+          { name: '바닥·카펫', photos: [
+            { src: 'assets/office-02.jpg', cap: '카펫 구석 먼지 흡입' },
+            { src: 'assets/office-03.jpg', cap: '책상 아래·모서리 진공청소' },
+            { src: 'assets/office-05.jpg', cap: '카펫·바닥 진공 마감' }
+          ] },
+          { name: '책상·기기·가구', photos: [
+            { src: 'assets/office-01.jpg', cap: '사무실 집기·가구 닦기' },
+            { src: 'assets/office-04.jpg', cap: '책상·모니터 주변 먼지 제거' },
+            { src: 'assets/office-06.jpg', cap: '모니터·기기 화면 닦기' },
+            { src: 'assets/office-07.jpg', cap: '가죽 소파 케어' },
+            { src: 'assets/office-08.jpg', cap: '모니터·스피커 주변 정리' },
+            { src: 'assets/office-09.jpg', cap: '액자·집기 먼지 제거' }
+          ] },
+          { name: '공용 비상구등', photos: [
+            { src: 'assets/office-10.jpg', cap: '공용 비상구 유도등 닦기' }
+          ] }
         ]
       },
       restroom: {
-        idx: 0,
-        items: [
-          { src: 'assets/restroom.jpg', cap: '세면대·거울 물때 제거 및 광택 마감' },
-          { src: 'assets/rest-2.jpg', cap: '거울 물때·얼룩 없는 깨끗한 마무리' },
-          { src: 'assets/rest-3.jpg', cap: '변기·타일 틈새 세정 및 바닥 건조 마감' }
+        zones: [
+          { name: '거울·세면대', photos: [
+            { src: 'assets/restroom-01.jpg', cap: '거울 물때 제거·광택 마감' }
+          ] },
+          { name: '변기', photos: [
+            { src: 'assets/restroom-02.jpg', cap: '대변기 세정 완료' },
+            { src: 'assets/restroom-03.jpg', cap: '대변기 틈새 세정' }
+          ] },
+          { name: '바닥 마무리', photos: [
+            { src: 'assets/restroom-04.jpg', cap: '키엘 사니칼 세제 바닥 세정' },
+            { src: 'assets/restroom-05.jpg', cap: '바닥 물기 제거·건조 마감' }
+          ] }
         ]
       }
     };
 
+    const albumView = { villa: { zone: 0 }, store: { zone: 0 }, office: { zone: 0 }, restroom: { zone: 0 } };
+
+    function currentList(key) {
+      const s = SERVICES[key];
+      const v = albumView[key];
+      if (v.zone === -1) return s.zones.reduce((all, z) => all.concat(z.photos), []);
+      return s.zones[v.zone].photos;
+    }
+
     function renderAlbum(key) {
-      const a = albums[key];
-      const item = a.items[a.idx];
-      document.getElementById('img-' + key).src = item.src;
-      document.getElementById('badge-' + key).textContent = `청소 완료 · ${a.idx + 1}/${a.items.length}`;
-      document.getElementById('cap-' + key).textContent = item.cap;
-      const dotsEl = document.getElementById('dots-' + key);
-      dotsEl.innerHTML = a.items.map((_, i) =>
-        `<span class="album-dot ${i === a.idx ? 'active' : ''}" onclick="goAlbum('${key}', ${i})"></span>`
+      const s = SERVICES[key];
+      const v = albumView[key];
+      const total = s.zones.reduce((n, z) => n + z.photos.length, 0);
+      const chipParts = s.zones.map((z, i) =>
+        `<button type="button" class="zone-chip ${v.zone === i ? 'active' : ''}" onclick="pickZone('${key}', ${i})">${z.name} <span>${z.photos.length}</span></button>`
+      );
+      chipParts.push(`<button type="button" class="zone-chip ${v.zone === -1 ? 'active' : ''}" onclick="pickZone('${key}', -1)">전체 ${total}장</button>`);
+      document.getElementById('chips-' + key).innerHTML = chipParts.join('');
+      const list = currentList(key);
+      const name = v.zone === -1 ? '전체' : s.zones[v.zone].name;
+      document.getElementById('zonehead-' + key).innerHTML = `${name} <span>· ${list.length}장</span>`;
+      document.getElementById('grid-' + key).innerHTML = list.map((p, i) =>
+        `<button type="button" class="photo-card" onclick="openLightbox('${key}', ${i})">
+          <img src="${p.src.replace('assets/', 'assets/thumb/')}" alt="${p.cap}" loading="lazy" />
+          <span class="photo-cap">${p.cap}</span>
+        </button>`
       ).join('');
     }
 
-    function stepAlbum(key, dir) {
-      const a = albums[key];
-      a.idx = (a.idx + dir + a.items.length) % a.items.length;
+    function pickZone(key, i) {
+      albumView[key].zone = i;
       renderAlbum(key);
     }
 
-    function goAlbum(key, idx) {
-      albums[key].idx = idx;
-      renderAlbum(key);
+    const lbState = { key: 'villa', idx: 0 };
+
+    function openLightbox(key, i) {
+      lbState.key = key;
+      lbState.idx = i;
+      paintLightbox();
+      document.getElementById('lb').classList.add('open');
+      document.body.classList.add('lb-open');
     }
+
+    function closeLightbox() {
+      document.getElementById('lb').classList.remove('open');
+      document.body.classList.remove('lb-open');
+    }
+
+    function paintLightbox() {
+      const list = currentList(lbState.key);
+      const p = list[lbState.idx];
+      const img = document.getElementById('lbImg');
+      img.src = p.src;
+      img.alt = p.cap;
+      document.getElementById('lbCap').textContent = p.cap;
+      document.getElementById('lbCnt').textContent = (lbState.idx + 1) + ' / ' + list.length;
+    }
+
+    function lbStep(d) {
+      const list = currentList(lbState.key);
+      lbState.idx = (lbState.idx + d + list.length) % list.length;
+      paintLightbox();
+    }
+
+    document.addEventListener('keydown', function (e) {
+      if (!document.getElementById('lb').classList.contains('open')) return;
+      if (e.key === 'Escape') closeLightbox();
+      if (e.key === 'ArrowLeft') lbStep(-1);
+      if (e.key === 'ArrowRight') lbStep(1);
+    });
 
     function buildSmsBody() {
       const extra = [state.storeToilet ? '화장실 포함' : '', state.recycling ? '분리수거 추가' : ''].filter(Boolean).join(', ');
@@ -1274,6 +1449,10 @@
       if (linkEl) linkEl.href = 'sms:01082734477?body=' + encodeURIComponent(smsBody);
     }
 
+    const lightboxEl = document.getElementById('lb');
+    lightboxEl.addEventListener('click', function (e) {
+      if (e.target === lightboxEl || e.target.classList.contains('lb-img-wrap')) closeLightbox();
+    });
     ['villa', 'store', 'office', 'restroom'].forEach(renderAlbum);
     renderStep();
   </script>
