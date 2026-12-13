@@ -587,19 +587,6 @@
       white-space: nowrap;
       flex-shrink: 0;
     }
-    .toast-note {
-      display: none;
-      margin-top: 8px;
-      padding: 8px 12px;
-      border-radius: 8px;
-      background: #0f2537;
-      color: #fff;
-      font-size: 12px;
-      font-weight: 600;
-      text-align: center;
-    }
-    .toast-note.show { display: block; }
-
     .mini-trust {
       margin-top: 20px;
       padding: 12px 14px;
@@ -916,10 +903,9 @@
         <div class="qc-grid">
           <a href="tel:01082734477" class="ch-btn tel">📞 전화 상담</a>
           <a href="sms:01082734477" class="ch-btn sms">💬 문자 문의</a>
-          <button type="button" class="ch-btn kakao" onclick="copyForKakao()">💛 카톡 문의</button>
+          <a href="https://open.kakao.com/o/sWwDxh1i" target="_blank" rel="noopener noreferrer" class="ch-btn kakao">💛 카톡 문의</a>
           <a href="https://www.daangn.com/kr/business-posts/6b1913c5507e318a01383681" class="ch-btn daangn">🥕 당근 문의</a>
         </div>
-        <div id="channelToast" class="toast-note"></div>
       </div>
 
       <a href="https://m.blog.naver.com/desire8310" class="blog-banner">
@@ -1117,10 +1103,9 @@
               <a href="sms:01082734477?body=${encodeURIComponent(smsBody)}" id="smsSendLink" class="sms-send-btn">💬 문자로 견적 바로 보내기</a>
               <div class="channel-row">
                 <a href="tel:01082734477" class="ch-btn tel">📞 전화</a>
-                <button type="button" class="ch-btn kakao" onclick="copyForKakao(true)">💛 카톡</button>
+                <a href="https://open.kakao.com/o/sWwDxh1i" target="_blank" rel="noopener noreferrer" class="ch-btn kakao">💛 카톡</a>
                 <a href="https://www.daangn.com/kr/business-posts/6b1913c5507e318a01383681" class="ch-btn daangn">🥕 당근</a>
               </div>
-              <div id="doneToast" class="toast-note"></div>
             </div>
           ` : ''}
         `;
@@ -1286,17 +1271,6 @@
       const linkEl = document.getElementById('smsSendLink');
       if (prevEl) prevEl.innerHTML = smsBody.replace(/\n/g, '<br>');
       if (linkEl) linkEl.href = 'sms:01082734477?body=' + encodeURIComponent(smsBody);
-    }
-
-    function copyForKakao(inDone) {
-      const el = document.getElementById(inDone ? 'doneToast' : 'channelToast');
-      if (el) {
-        el.textContent = inDone
-          ? '위 흰 박스의 견적 내용을 길게 눌러 복사한 뒤 카톡(010-8273-4477)으로 보내주세요!'
-          : '카톡 오픈채팅 링크를 알려주시면 바로 연결해 드릴게요! (문의: 010-8273-4477)';
-        el.classList.add('show');
-        setTimeout(() => el.classList.remove('show'), 4500);
-      }
     }
 
     ['villa', 'store', 'office', 'restroom'].forEach(renderAlbum);
